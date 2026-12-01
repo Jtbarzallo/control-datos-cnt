@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
@@ -15,12 +16,15 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * Firma de autor al pie de la pantalla:
+ * Firma de autor al pie de la pantalla, en una tarjeta blanca:
  *   ~~  JanOceans
  *   ~~  JAT – Jorge Andrés Toledo · Cuenca, Ecuador · Nov 2026
  */
 object Firma {
     const val VERDE = 0xFF2EAF6B.toInt()
+    private const val BLANCO = 0xFFFFFFFF.toInt()
+    private const val OSCURO = 0xFF1A1A2E.toInt()
+    private const val GRIS_TEXTO = 0xFF4A5160.toInt()
     const val FECHA = "Nov 2026"
 
     /** Pone [contenido] en pantalla con la firma fija abajo. */
@@ -42,7 +46,8 @@ object Firma {
         val fila = LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(dp(10), dp(6), dp(10), dp(8))
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            background = GradientDrawable().apply { setColor(BLANCO); cornerRadius = dp(14).toFloat() }
             contentDescription = "JanOceans. JAT, Jorge Andrés Toledo. Cuenca, Ecuador. $FECHA"
         }
         fila.addView(Olas(c), LinearLayout.LayoutParams(dp(40), dp(24)).apply { marginEnd = dp(10) })
@@ -51,16 +56,22 @@ object Firma {
             setSpan(ForegroundColorSpan(VERDE), 0, 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
         col.addView(TextView(c).apply {
-            text = nombre; textSize = 18f; setTextColor(texto); typeface = Typeface.DEFAULT_BOLD
+            text = nombre; textSize = 18f; setTextColor(OSCURO); typeface = Typeface.DEFAULT_BOLD
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         })
         col.addView(TextView(c).apply {
             text = "JAT – Jorge Andrés Toledo · Cuenca, Ecuador · $FECHA"
-            textSize = 13f; setTextColor(texto); alpha = 0.8f
+            textSize = 13f; setTextColor(GRIS_TEXTO)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         })
         fila.addView(col)
-        return fila
+        // Tarjeta blanca centrada, con margen sobre el fondo de la app
+        val marco = LinearLayout(c).apply {
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(6), dp(12), dp(8))
+        }
+        marco.addView(fila, LinearLayout.LayoutParams(-2, -2))
+        return marco
     }
 
     private class Olas(c: Context) : View(c) {
