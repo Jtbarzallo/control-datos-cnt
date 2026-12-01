@@ -10,3 +10,4 @@
 ## Pendientes / ideas
 - [ ] Registrar el % de batería cada hora para ver cuánto baja por hora (gráfico)
 - [ ] Guardar el historial de capacidad para ver cómo avanza el desgaste
+- [x] 2026-11-30: pedido de Jorge: firma de autor **JanOceans** (olas verdes, "Jan" en verde) con "JAT – Jorge Andrés Toledo · Cuenca, Ecuador · mes y año de desarrollo" al pie de la pantalla. (Nov 2026).

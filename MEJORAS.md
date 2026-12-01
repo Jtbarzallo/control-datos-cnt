@@ -12,3 +12,4 @@
 - [ ] Leer el SMS de CNT al activar un paquete para registrar saldo y vencimiento solo
 - [ ] Gráfico de consumo de los últimos 30 días
 - [ ] Consulta automática del saldo CNT una vez al día
+- [x] 2026-11-30: pedido de Jorge: firma de autor **JanOceans** (olas verdes, "Jan" en verde) con "JAT – Jorge Andrés Toledo · Cuenca, Ecuador · mes y año de desarrollo" al pie de la pantalla. Fija abajo en Control de Datos, Monitor de Batería y Pasar Música (Nov 2026).

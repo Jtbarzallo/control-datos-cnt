@@ -61,7 +61,7 @@ class MainActivity : Activity() {
         cont.orientation = LinearLayout.VERTICAL
         cont.setPadding(dp(14), dp(14), dp(14), dp(40))
         scroll.addView(cont)
-        setContentView(scroll)
+        Firma.poner(this, scroll, FONDO, TEXTO)
 
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

@@ -246,7 +246,7 @@ class MainActivity : Activity(), Servidor.Avisos {
         listaRecibidas.background = GradientDrawable().apply { setColor(TARJETA); cornerRadius = dp(10).toFloat() }
         cont.addView(listaRecibidas)
 
-        setContentView(scroll)
+        Firma.poner(this, scroll, FONDO, Color.WHITE)
     }
 
     private fun agregarFila(t: String, color: Int) {
