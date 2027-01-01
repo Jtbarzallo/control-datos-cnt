@@ -36,6 +36,11 @@ object Firma {
         }
         contenido.fitsSystemWindows = false
         caja.addView(contenido, LinearLayout.LayoutParams(-1, 0, 1f))
+        caja.addView(TextView(a).apply {
+            val p = (a.resources.displayMetrics.density * 48).toInt()
+            text = "⬇ Buscar actualización (tienes la ${Actualizador.version(a)})"; textSize = 16f; setTextColor(texto); typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER; minHeight = p; isClickable = true; isFocusable = true; setOnClickListener { Actualizador.buscar(a) }
+        }, LinearLayout.LayoutParams(-1, -2))
         caja.addView(vista(a, texto), LinearLayout.LayoutParams(-1, -2))
         a.setContentView(caja)
     }
